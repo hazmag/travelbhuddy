@@ -1,5 +1,5 @@
-const V='tb-2f31fd6d23',R='tb-seen',SHELL=["./","data/airports.json","fonts/instrument-sans-ext.woff2","fonts/instrument-sans.woff2","icon.svg","index.html","manifest.webmanifest","vendor/maplibre-gl.css","vendor/maplibre-gl.js"];
-const KEEP=/^https:\/\/(tiles\.openfreemap\.org|upload\.wikimedia\.org|tiles\.maps\.eox\.at)\//;
+const V='tb-6dc0216187',R='tb-seen',SHELL=["./","data/airports.json","data/travel.json","fonts/instrument-sans-ext.woff2","fonts/instrument-sans.woff2","icon.svg","index.html","manifest.webmanifest","vendor/maplibre-gl.css","vendor/maplibre-gl.js"];
+const KEEP=/^https:\/\/(tiles\.openfreemap\.org|(upload|thumb)\.wikimedia\.org|tiles\.maps\.eox\.at)\//;
 self.addEventListener('install',e=>e.waitUntil(caches.open(V).then(c=>c.addAll(SHELL)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(n=>n.startsWith('tb-')&&n!==V&&n!==R).map(n=>caches.delete(n)))).then(()=>self.clients.claim())));
 const trim=async c=>{const k=await c.keys();if(k.length>1500)await Promise.all(k.slice(0,300).map(x=>c.delete(x)))};
