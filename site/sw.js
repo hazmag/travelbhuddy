@@ -1,4 +1,4 @@
-const V='tb-63dc97334d',R='tb-seen',SHELL=["./","data/airports.json","data/sos.json","data/travel.json","fonts/instrument-sans-ext.woff2","fonts/instrument-sans.woff2","icon.svg","index.html","manifest.webmanifest","vendor/maplibre-gl.css","vendor/maplibre-gl.js"];
+const V='tb-9db0f2bf71',R='tb-seen',SHELL=["./","data/airports.json","data/sos.json","data/travel.json","fonts/instrument-sans-ext.woff2","fonts/instrument-sans.woff2","icon.svg","index.html","manifest.webmanifest","vendor/maplibre-gl.css","vendor/maplibre-gl.js"];
 const KEEP=/^https:\/\/(tiles\.openfreemap\.org|(upload|thumb)\.wikimedia\.org|tiles\.maps\.eox\.at)\//;
 self.addEventListener('install',e=>e.waitUntil(caches.open(V).then(c=>c.addAll(SHELL)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(n=>n.startsWith('tb-')&&n!==V&&n!==R).map(n=>caches.delete(n)))).then(()=>self.clients.claim())));
